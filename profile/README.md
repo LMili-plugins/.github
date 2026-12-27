@@ -50,3 +50,79 @@ LMili 稳定后，适配改动将以 PR 形式回馈各插件原仓库。
 更不等于调度改对了。CI 里请至少包含：构建、jar 内容校验
 （`plugin.yml` / `lmili.json` 齐全且字段正确）、以及能覆盖的测试；
 没做实机验证的，在 README 里如实写，不要含糊带过。
+
+---
+
+# LMili-plugins (English)
+
+An organization for open-source plugins ported to [LMili](https://github.com/MiliMCL/LMili).
+
+LMili is a Folia-based, region-parallel server core. Plugins use code-level
+unified scheduling and must not create their own threads. Most mainstream
+plugins are written against the Bukkit/Paper scheduling model and will not run
+safely on LMili as-is. This organization hosts ports adapted to the LMili
+standard: scheduling goes through unified scheduling, universal plugins declare
+`mainClass` in `lmili.json` for LMili to verify, and the original LICENSE and
+attribution are preserved. Once LMili is stable, the adaptation changes will be
+contributed back to each plugin's upstream repository as pull requests.
+
+## Plugin Index
+
+All plugins, download links, and pointers to upstream repositories are on the
+index site: **https://lmili-plugins.github.io/index/**
+
+Index repository: [LMili-plugins/index](https://github.com/LMili-plugins/index)
+
+Each port repository's `README-LMili.md` documents the upstream repo, license,
+adaptation changes, known limitations, and how it was verified. Release jars are
+built by each repository's CI. Plugins that have not been tested on a live
+server say so plainly in their README — a passing build is never presented as
+a passing runtime test.
+
+## How to Get a Plugin Listed
+
+There are two ways for a new plugin to enter the index:
+
+1. **Pull request**: open a PR against the
+   [index repository](https://github.com/LMili-plugins/index), adding one row to
+   the index table and one entry to the website data, with a link to the port
+   repository.
+2. **Issue**: submit the "adaptation request" template in the index repository
+   with the upstream link, license, and a short description. Maintainers will
+   port it, create the repository, and add it to the index. MIT / GNU-licensed,
+   reasonably sized, commonly used plugins are preferred.
+
+Report plugin bugs in the corresponding plugin repository, including your LMili
+version, plugin version, reproduction steps, and logs. If you are not sure where
+a bug belongs, use the "bug report" template in the index repository.
+
+## Adaptation Standard
+
+- Scheduling goes through LMili unified scheduling (`Mili.scheduler()`); no
+  self-created threads or thread pools. Upstream thread pools that cannot be
+  replaced (e.g. rendering, embedded web servers) must be documented honestly
+  in `README-LMili.md`.
+- Universal plugins declare `mainClass` in `lmili.json`; native LMili plugins
+  do not. Plugin IDs are two lowercase segments: `publisher.plugin`.
+- `plugin.yml` declares `folia-supported: true` and `mili-supported: true`.
+- The original LICENSE and attribution are preserved; adaptation changes, known
+  limitations, and verification status go into `README-LMili.md`.
+- Every repository has a CI build and publishes a usable jar on its Releases
+  page; the jar contains both `plugin.yml` and `lmili.json`.
+
+## On AI-Assisted Porting
+
+我们支持，鼓励 ai 移植，但我们不鼓励毫无检查的 ai 移植，若你使用的是 ai 移植，请在 ci 流程中添加严格的验证和测试
+
+(We support and encourage AI-assisted porting, but we do not encourage
+AI porting without any checking. If you use AI to port a plugin, please add
+strict verification and testing to your CI pipeline.)
+
+In other words: using AI to rewrite scheduling calls, fill in descriptors, or
+write CI is fine, but before submitting, a human (or strict automated checks)
+must verify that the changes actually take effect — a passing build does not
+mean it runs, and it certainly does not mean the scheduling is correct. CI
+should at least include: the build itself, jar content verification
+(`plugin.yml` / `lmili.json` present with correct fields), and whatever tests
+can be covered. If it has not been tested on a live server, say so in the
+README instead of glossing over it.
